@@ -31,6 +31,7 @@ body {
   height: 100%;
 }
 #c {
+  z-index: 0;
   display: block;
   touch-action: none;
 }
@@ -78,6 +79,8 @@ a {
   display: none !important;
 }
 .scr {
+  /* XR runtimes can reattach the WebGL canvas at the end of the document. */
+  z-index: 1;
   display: none;
   padding: max(26px, env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right))
     max(21px, env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
