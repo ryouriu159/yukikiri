@@ -12,7 +12,7 @@
 @font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow.woff2) format("woff2");font-display:block}
 :root{--ink:#0d1524;--red:#ff6438;--wh:#f3f6fb;--mu:#b4c2d6;--jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--nu:"Barlow Condensed",var(--jp);--ti:"Yuji Syuku","Hiragino Mincho ProN",serif}
 </style>
-<link rel="stylesheet" href="lodge.css?v=c226cb1c84">
+<link rel="stylesheet" href="lodge.css?v=9a619852e0">
 </head>
 <body data-state="load">
 <canvas id="c" aria-label="雪切のゲレンデ"></canvas>
@@ -99,7 +99,7 @@
   }else{
     const entry=document.createElement('script')
     entry.type='module'
-    entry.src='app.js?v=c226cb1c84'
+    entry.src='app.js?v=9a619852e0'
     entry.onerror=()=>startupFailure('app.js の読み込みに失敗しました。通信とファイルの配置をご確認ください。')
     document.body.append(entry)
   }
