@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>雪切 YUKIKIRI ｜ QUEST 試遊版</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="雪切 YUKIKIRI は蔵王・マッターホルン・ニセコを滑る一人称スキーゲーム。自由滑走、タイムレース、エアスタイルで12コースを巡り、ミッションの報酬で自分の板を選ぼう。Quest 3 の WebXR、PC、タッチ操作に対応。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1524"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1524'/%3E%3Cpath d='M4 25 14 8l5 8 3-4 6 13z' fill='%23f3f6fb'/%3E%3Cpath d='M11 25c1-6 6-5 6-10' stroke='%23ff6438' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Yuji Syuku";src:url(fonts/yuji.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:500;src:url(fonts/zen5.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;src:url(fonts/zen7.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow.woff2) format("woff2");font-display:block}
+:root{--ink:#0d1524;--red:#ff6438;--wh:#f3f6fb;--mu:#b4c2d6;--jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--nu:"Barlow Condensed",var(--jp);--ti:"Yuji Syuku","Hiragino Mincho ProN",serif}
+</style>
+<link rel="stylesheet" href="lodge.css?v=70e3704c91">
+</head>
+<body data-state="load">
+<canvas id="c" aria-label="雪切のゲレンデ"></canvas>
+<section id="load" class="scr" aria-live="polite">
+  <div class="loadingBox"><div class="word">雪切</div><div class="micro">YUKIKIRI　 /　 PLAYTEST</div>
+  <div class="track"><i></i></div><b>山を準備しています</b>
+  <p class="error" hidden></p><button id="reload" class="sub" hidden>再読み込み</button></div>
+</section>
+<section id="title" class="scr">
+  <header>
+    <div class="logo"><svg width="48" height="37" viewBox="0 0 52 40" aria-hidden="true"><path d="M3 32 23 4l10 14 5-6 12 20H33L22 16 11 32Z" fill="currentColor"/><path d="M15 36 23 24l6 8H18Z" fill="#ff6944"/></svg> YUKIKIRI</div>
+    <nav><button id="tour" aria-label="三山ツアー"><i class="ic" data-i="cup"></i><span>三山ツアー</span></button>
+      <button id="shop" aria-label="用具店"><i class="ic" data-i="shop"></i><span>用具店</span><b id="balance">0 CR</b></button>
+      <button id="missions" aria-label="ミッション"><i class="ic" data-i="medal"></i><span>ミッション</span></button>
+      <button class="setb" aria-label="設定"><i class="ic" data-i="gear"></i></button>
+    </nav>
+  </header>
+  <div class="hero">
+    <div class="titleArt"><h1>雪切</h1><span class="seal">雪<br>山</span></div>
+    <div id="mts" aria-label="山を選ぶ"></div>
+    <p id="mdesc"></p>
+  </div>
+  <div class="deck">
+    <div id="modes" role="group" aria-label="遊び方"></div>
+    <div class="strip">
+      <button id="course"><svg id="profile" viewBox="0 0 114 60"></svg>
+        <span><small id="trailInfo"></small><strong id="trailName"></strong></span><i class="ic" data-i="more"></i></button>
+      <div id="equipment"><small>装備中の板</small><b></b></div>
+      <div id="best"><small></small><b></b></div>
+      <div class="goBtns"><button class="main" id="vr" hidden>VR で滑る<i data-i="vr" class="ic"></i></button><button class="main" id="play">滑り出す<i data-i="arrow" class="ic"></i></button></div>
+    </div>
+    <div class="under"><button id="manual">操作ガイド</button><span id="novr">VR は Quest ブラウザ、または PC 接続のヘッドセットで</span><span id="notice" role="status"></span></div>
+  </div>
+</section>
+<section id="hud" class="scr">
+  <div id="stat"><div class="overline" id="loc"></div><div id="tm"></div><div id="alt"></div><div id="progress"><i></i></div></div>
+  <div id="gauge"><div id="speed"><b id="spd">0</b><small>km/h</small></div>
+    <div class="meter"><i id="flow"></i></div><small id="flowLabel">流れ</small></div>
+  <div id="pointers"><span id="compass">↑</span><span id="distance"></span></div>
+  <p id="hint"></p><button id="pbtn" aria-label="一時停止"><i class="ic" data-i="pause"></i></button>
+  <div id="touch"><div id="tricks"><button id="cross">クロス</button><button id="grab">ツイスト</button></div><button id="jump">ジャンプ</button></div>
+</section>
+<section id="pause" class="scr">
+  <div class="card"><small class="micro">PAUSED</small><h2>ひと休み</h2>
+    <button class="main" id="cont">つづける</button>
+    <button class="sub" id="back">コースに戻る</button>
+    <button class="sub" id="retry">もう一度</button>
+    <button class="sub setb">設定</button>
+    <button class="sub" id="top">山頂へ戻る</button>
+  </div>
+</section>
+<section id="res" class="scr"><div class="card">
+  <div class="micro" id="endCourse"></div><h2></h2>
+  <div class="mainResult"><strong id="value"></strong><span id="medal"></span></div>
+  <dl></dl><div id="earned"></div><p id="next"></p><div id="perf"></div>
+  <button id="nextCup" class="sub" hidden></button>
+  <button class="main" id="again">もう一度</button><div class="row"><button class="sub" id="detail">詳細</button><button class="sub" id="endShop">用具店</button><button class="sub" id="other">山頂へ</button></div>
+</div></section>
+<div id="dialog" hidden><section role="dialog" aria-modal="true" aria-labelledby="heading">
+  <div class="dialogHeader"><div><div id="kicker" class="micro"></div><h2 id="heading"></h2></div><button id="close" aria-label="閉じる"><i class="ic" data-i="close"></i></button></div>
+  <div id="body"></div>
+</section></div>
+<template id="legal">
+  <details>
+    <summary>データ・素材とライセンス</summary>
+    <p>地形は地理院タイル（標高タイル、全国最新写真、ベクトルタイル提供実験）、© swisstopo、Mapzen / AWS Terrain Tiles を加工して作成。空と岩は Poly Haven、雪は ambientCG（CC0）。</p>
+    <p>描画には three.js、音色には FluidR3 GM、効果音には OpenAI Sound を使用。書体は Yuji Syuku、Zen Kaku Gothic New、Barlow Condensed（SIL OFL）。</p>
+    <p>実在の山をもとに、斜面や施設を遊びやすく編集しています。地図には使えません。実在の団体や施設とは関係ありません。</p>
+    <a class="sub" href="licenses/CREDITS.txt" target="_blank" rel="noopener">出典と権利表記を開く</a>
+  </details>
+</template>
+<input id="import" type="file" accept=".json,application/json" hidden>
+<noscript><style>#load{display:none!important}</style><p>ゲームには JavaScript が必要です。</p></noscript>
+<script>
+  // This can also run if the main module cannot be fetched.
+  function startupFailure(message){
+    const el=document.querySelector('#load p'),button=document.getElementById('reload')
+    document.querySelector('#load b').textContent='雪山を準備できませんでした'
+    el.textContent=message
+    el.hidden=false;button.hidden=false;button.onclick=()=>location.reload()
+  }
+  if(location.protocol==='file:'){
+    startupFailure('同じフォルダーの YUKIKIRI.exe を開くか、HTTPS のサイトから起動してください。')
+  }else{
+    const entry=document.createElement('script')
+    entry.type='module'
+    entry.src='app.js?v=70e3704c91'
+    entry.onerror=()=>startupFailure('app.js の読み込みに失敗しました。通信とファイルの配置をご確認ください。')
+    document.body.append(entry)
+  }
+</script>
+</body></html>

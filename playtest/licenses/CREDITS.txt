@@ -1,0 +1,43 @@
+雪切  YUKIKIRI    /    DATA & CREDITS
+====================================
+
+地形・写真
+日本の地形と写真は、国土地理院「地理院タイル」を加工して作成。
+元の制作資料には標高タイル、全国最新写真、ベクトルタイル提供実験の記載があります。
+https://maps.gsi.go.jp/development/
+スイスの標高・画像データ © swisstopo  /  swissALTI3D, SWISSIMAGE
+https://www.swisstopo.admin.ch/en/faq-free-geodata
+
+広域の標高  Mapzen / AWS Terrain Tiles
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+SRTM and GMTED2010 data courtesy of the U.S. Geological Survey.
+Europe — Produced using Copernicus data and information funded by the European Union - EU-DEM layers.
+ASTER GDEM is a product of METI and NASA.
+元の制作資料の記載を含みます。地形、高さ、建物、滑走路、コース設備は遊びやすく編集した架空の世界です。
+現地での案内・測量には使用できません。実在の団体・リゾートによる提供や公認を示すものではありません。
+
+質感・環境
+空と岩  Poly Haven (CC0)   https://polyhaven.com/license
+雪  ambientCG (CC0)        https://ambientcg.com/license
+街灯、ロッジ、ひさし、窓の光、ゴール周辺の装飾・観客、コース案内、板の仕上げはプログラムで生成しています。
+
+音
+楽曲  支給された雪切のオリジナル音源を使用。各山5トラック。元の音色の出典は FluidR3 GM, Frank Wen (MIT)。
+サウンドフォント自体は収録していません。関連表記は FluidR3-MIT.txt にあります。
+雪を踏む音と観客の歓声  OpenAI Sound で本作向けに生成・編集した効果音。
+風、エッジ、着地などの効果音は Web Audio API でも合成しています。
+
+フォント
+下記のフォントを使用文字に絞り、WOFF2 形式で同梱しています。すべて SIL Open Font License 1.1 です。
+Zen Kaku Gothic New    https://github.com/google/fonts/tree/main/ofl/zenkakugothicnew
+Yuji Syuku             https://github.com/google/fonts/tree/main/ofl/yujisyuku
+Barlow Condensed       https://github.com/google/fonts/tree/main/ofl/barlowcondensed
+ライセンスは fonts/ の zenkakugothicnew-OFL.txt、yujisyuku-OFL.txt、barlowcondensed-OFL.txt をご覧ください。
+
+プログラム
+three.js r188   https://github.com/mrdoob/three.js   (three-MIT.txt)
+Basis Universal   https://github.com/BinomialLLC/basis_universal   (basis-LICENSE.txt, basis-NOTICE.txt)
+KTX-Parse   https://github.com/donmccurdy/KTX-Parse   (ktx-parse.txt)
+zstddec   https://github.com/donmccurdy/zstddec   (zstddec.txt)
+Zstandard   https://github.com/facebook/zstd   (zstd.txt)
+各ライセンスと著作権表示は同じ licenses/ フォルダーにあります。
