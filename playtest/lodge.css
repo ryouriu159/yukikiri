@@ -299,6 +299,52 @@ h1 {
   flex-direction: column;
   gap: 0;
 }
+#modeBar {display:flex;justify-content:space-between;align-items:stretch;gap:10px}
+#board {background:#0d3c4bec;color:#9ff9ef;gap:10px;border-radius:14px 14px 0 0;min-width:150px;white-space:nowrap;padding-inline:18px}
+#board:hover {background:#195269}
+#board .ic{width:24px;height:24px}
+#pauseBoard,#endBoard {color:#a2f4ec;background:#164352}
+body[data-state='lift'] #lift {display:flex;pointer-events:none;flex-direction:column;justify-content:space-between;align-items:center}
+#cabinMeter {background:#081a2cdc;color:white;min-width:290px;max-width:96vw;border:1px solid #98cad845;border-radius:13px;padding:14px 21px;box-shadow:0 8px 24px #0002}
+#cabinMeter>div:first-child {display:flex;align-items:center;gap:12px;font-size:16px}
+#cabinMeter .ic{color:#91f3ec}
+#cabinMeter small {font-size:14px;color:#dbe8ef;letter-spacing:.04em}
+#cabinPath {height:4px;background:#40566c;border-radius:9px;overflow:hidden;margin:8px 0}
+#cabinPath i {display:block;background:#6de2db;height:100%;transform-origin:left}
+#cabinButtons {display:flex;gap:8px;pointer-events:auto;max-width:100%;background:#0c1928c9;padding:9px;border-radius:14px}
+#cabinButtons button {min-height:47px;font-size:15px;white-space:nowrap}
+@media(min-width:900px) {
+  #cabinMeter{align-self:flex-start}
+  #cabinButtons{align-self:flex-end}
+}
+@media(max-width:1190px){
+  #board{min-width:61px;padding-inline:14px}
+  #board span {display:none}
+  #modes button.mode {min-width:0;padding-inline:15px}
+}
+@media(max-width:760px){
+  #modeBar{gap:4px}
+  #board{min-width:39px;padding-inline:4px;flex-shrink:0}
+  #modes{min-width:0;flex:1}
+  #modeBar:has(#board:not([hidden])) #modes .mode{font-size:clamp(10px,3.08vw,14px);padding-inline:1px}
+  #cabinButtons {padding:6px;gap:4px}
+  #cabinButtons button{padding:0 clamp(4px,1.45vw,12px);font-size:clamp(11px,3.16vw,14px);min-height:46px}
+  #cabinMeter>div:first-child{font-size:14px}
+  #cabinMeter small{font-size:13px}
+}
+#modes .short { display:none }
+#modes {max-width:100%}
+@media (max-width: 760px){
+  #modes .short {display:inline}
+  #modes .long {display:none}
+  #modes {width:100%}
+  #modes button.mode {min-width:0;flex:1;white-space:nowrap;padding-inline:3px;font-size:clamp(11px,3.45vw,15px)}
+  #modes button .ic {display:none}
+}
+@media (min-width:761px) and (max-width:1000px){
+  #modes button.mode{font-size:15px;min-width:0;padding-inline:15px}
+  #modes button .ic{display:none}
+}
 #modes {
   align-self: flex-start;
   display: flex;
