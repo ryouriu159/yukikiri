@@ -4,11 +4,12 @@
 地形・写真
 日本の地形と写真は、国土地理院「地理院タイル」を加工して作成。
 元の制作資料には標高タイル、全国最新写真、ベクトルタイル提供実験の記載があります。
-https://maps.gsi.go.jp/development/
+https://maps.gsi.go.jp/development/ichiran.html
 スイスの標高・画像データ © swisstopo  /  swissALTI3D, SWISSIMAGE
 https://www.swisstopo.admin.ch/en/faq-free-geodata
 
 広域の標高  Mapzen / AWS Terrain Tiles
+https://registry.opendata.aws/terrain-tiles/
 https://github.com/tilezen/joerd/blob/master/docs/attribution.md
 SRTM and GMTED2010 data courtesy of the U.S. Geological Survey.
 Europe — Produced using Copernicus data and information funded by the European Union - EU-DEM layers.
