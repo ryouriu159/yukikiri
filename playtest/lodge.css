@@ -1875,6 +1875,72 @@ summary {
 #edgeStart{white-space:nowrap;color:#acf8ec;font-weight:700;text-decoration:none}
 #hint[data-edge]{background:linear-gradient(to right,#50deca var(--tick,0%),#52677e var(--tick,0%)) left bottom / 100% 4px no-repeat,#071526e8}
 @media(max-width:790px){.under:has(#edgeStart:not([hidden])) #novr{display:none}}
+/* Action review occupies a dedicated viewport in the current WebGL context. */
+body.reviewing #res { display:none }
+#res .replayRow{display:grid;grid-template-columns:1fr}
+#res .replayRow:has(#review:not([hidden])){grid-template-columns:1.17fr 1fr;gap:8px}
+#res #review{background:#155462;color:#b4fff6;font-size:clamp(14px,1.5vw,17px)}
+#res #review:hover{background:#1f6572}
+#dialog.reviewing{background:transparent;backdrop-filter:none;padding:3dvh 10px}
+#dialog.reviewing>section{
+  overflow-y:auto;overflow-x:hidden;max-height:94dvh;max-width:96vw;width:min(756px,96vw);
+  padding:0;gap:0;background:transparent;
+  box-shadow:0 0 0 200vmax rgba(2,11,21,.88);isolation:isolate
+}
+.reviewing .dialogHeader{background:#0d1d31;padding:18px 24px}
+.reviewing .dialogHeader h2{font-size:clamp(22px,3vw,32px)}
+.reviewing .dialogHeader .micro{font-size:14px;overflow-wrap:anywhere}
+#reviewArea{height:clamp(270px,45dvh,463px);overflow:hidden;touch-action:none;cursor:grab;position:relative;isolation:isolate}
+#reviewArea:active{cursor:grabbing}
+#reviewArea::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 49%,transparent 46%,#09182c4a 76%,#0615258c)}
+.reviewLabel,.clipRead{position:absolute;display:flex;flex-direction:column;top:18px;right:20px;text-align:right;color:white;gap:7px;font-size:15px;line-height:1.2;pointer-events:none}
+.reviewLabel{left:20px;right:auto;text-align:left;color:var(--ice)}
+.reviewLabel b,.clipRead b{font-size:19px}
+.reviewLower{background:#0e1c30;padding:17px 26px 20px;box-shadow:0 2px 12px #102132}
+.clipSummary,.scrub{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.clipSummary strong{font-size:22px;line-height:1.36;min-width:0}
+.clipSummary span{white-space:nowrap;color:#ffc978;font:600 27px/1 var(--nu)}
+#body .reviewLower p{font-size:15px;line-height:1.45;margin:6px 0 10px;color:#c0d7e3}
+.scrub{font-size:14px;color:var(--ice);white-space:nowrap}
+.scrub input{flex:1;min-width:40px;margin:0;padding:0;height:36px;accent-color:#85efdc;cursor:ew-resize;outline-offset:1px;touch-action:none}
+.scrub input{background:linear-gradient(90deg,transparent var(--pop),#ffbd7b var(--pop) calc(var(--pop) + 2px),transparent calc(var(--pop) + 2px) var(--touch),#ffbd7b var(--touch) calc(var(--touch) + 2px),transparent 0) 50% 96%/calc(100% - 16px) 7px no-repeat}
+.clipControls{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:8px}
+.clipControls:has([data-review="next"]:not([hidden])){grid-template-columns:repeat(6,1fr)}
+.clipControls button.sub{font-size:16px;line-height:1.2;min-height:50px;white-space:nowrap;text-align:center;padding:0 3px}
+.clipControls [data-review="play"]{color:#071927;background:#80e6d4}
+.clipControls #clipBack{color:#071927;background:#ff774f}
+@media(max-width:640px){
+  #dialog.reviewing{padding:2dvh 7px}
+  #dialog.reviewing>section{width:96vw;max-height:96dvh}
+  .reviewing .dialogHeader{padding:13px 16px}
+  .reviewing .dialogHeader .micro{font-size:12px;letter-spacing:1.25px}
+  .reviewLower{padding:13px}
+  #reviewArea{height:clamp(218px,38dvh,70vw)}
+  .clipSummary strong{font-size:17px}.clipSummary span{font-size:22px}
+  #body .reviewLower p{font-size:13px}
+  .reviewLabel,.clipRead{font-size:12px;right:10px;top:10px;gap:4px}
+  .reviewLabel{left:10px;right:auto}
+  .reviewLabel b,.clipRead b{font-size:13px}
+  .clipControls,.clipControls:has([data-review="next"]:not([hidden])){grid-template-columns:repeat(3,1fr);gap:6px}
+  .clipControls button.sub{font-size:14px;min-height:42px}
+  .clipControls:has([data-review="next"][hidden]) #clipBack{grid-column:span 2}
+}
+@media(max-height:580px) and (min-width:540px){
+  #dialog.reviewing{padding:1.5dvh 8px}
+  #dialog.reviewing>section{max-height:97dvh;width:96vw}
+  .reviewing .dialogHeader{display:none}
+  #dialog.reviewing #body{display:grid;grid-template-columns:49% minmax(0,1fr)}
+  #reviewArea{height:100%;min-height:min(342px,95dvh)}
+  .reviewLower{padding:12px 13px;display:flex;flex-direction:column;justify-content:center}
+  .reviewLabel,.clipRead{font-size:11px;right:9px;top:10px}.reviewLabel{left:9px;right:auto}
+  .reviewLabel b,.clipRead b{font-size:13px}
+  .clipSummary strong{font-size:16px}.clipSummary span{font-size:19px}
+  #body .reviewLower p{font-size:13px}
+  .clipControls,.clipControls:has([data-review="next"]:not([hidden])){grid-template-columns:repeat(3,1fr);gap:6px}
+  .clipControls button.sub{font-size:13px;min-height:40px}
+  .clipControls:has([data-review="next"][hidden]) #clipBack{grid-column:span 2}
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
