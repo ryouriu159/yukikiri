@@ -1833,6 +1833,48 @@ summary {
  .phone[data-sport="board"] #touch{bottom:14px;right:12px}
  .phone[data-sport="board"] #boardView{right:24px;top:75px;padding:7px 9px;min-height:38px}
 }
+/* Keep every destination directly selectable, including in portrait. */
+#mts{gap:clamp(14px,1.98vw,38px)}
+#mts .mt{font-size:clamp(15px,1.79vw,32px);white-space:nowrap}
+@media(max-width:870px){
+  #mts {gap:clamp(10px,1.5vw,14px)}
+  #mts .mt i{display:none}
+}
+@media(max-width:640px){
+  #mts .fullName{display:none}
+  #mts .compact{display:inline}
+  #mts{gap:7px}
+  #mts .mt{font-size:clamp(13px,2.8vw,16px)}
+}
+@media(max-width:560px) and (min-height:441px), (max-width:465px){
+  #mts{display:grid;grid-template-columns:1fr 1.31fr 1fr;gap:0 9px}
+  #mts .mt{padding:7px 0 5px;min-height:40px;font-size:clamp(14px,3.8vw,17px);border-width:2px}
+  #mts .mt:not([aria-pressed='true']){border-color:#bde6ff38}
+  #mts .mt[aria-pressed='true']{background:linear-gradient(0deg,#141d2c60,transparent)}
+  #mdesc{margin-top:9px;line-height:1.5}
+  .hero .titleArt{margin-bottom:1.1vh}
+}
+@media(max-width:560px) and (max-height:700px){
+  .hero{margin-bottom:13px}
+  #mts .mt{min-height:34px;padding-block:4px}
+}
+.seg.tabs.cupTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+@media(min-width:700px){
+  .seg.tabs.cupTabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .seg.tabs.cupTabs:has(>button:nth-child(9)){grid-template-columns:repeat(7,minmax(0,1fr))}
+  .seg.tabs.cupTabs button{font-size:15px;padding:0 2px}
+}
+@media(max-width:699px){
+  .seg.tabs.cupTabs:has(>button:nth-child(9)){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .seg.tabs.cupTabs:has(>button:nth-child(9)) button{min-height:39px}
+}
+.cupLink{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;text-align:left;border:1px solid #6ee4db66;background:linear-gradient(110deg,#174449,#122938);padding:12px 17px;margin-bottom:14px;border-radius:13px;font-size:18px;color:#a1ffe9}
+.cupLink b{font:600 24px var(--nu);white-space:nowrap}
+.cupLink small{display:block;color:#d2e5ef;font-size:12px;margin-top:2px}
+#body p.cupMove{font-size:14px;color:#ffd08d;margin:9px 3px 0}
+#edgeStart{white-space:nowrap;color:#acf8ec;font-weight:700;text-decoration:none}
+#hint[data-edge]{background:linear-gradient(to right,#50deca var(--tick,0%),#52677e var(--tick,0%)) left bottom / 100% 4px no-repeat,#071526e8}
+@media(max-width:790px){.under:has(#edgeStart:not([hidden])) #novr{display:none}}
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

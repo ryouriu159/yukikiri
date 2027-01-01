@@ -19,10 +19,11 @@ ASTER GDEM is a product of METI and NASA.
 質感・環境
 空と岩  Poly Haven (CC0)   https://polyhaven.com/license
 雪  ambientCG (CC0)        https://ambientcg.com/license
+極光岳、白波岳、紅蓮岳は架空のスキー場です。各山の起伏と空、海、火口、灯台、橋、索道、温泉の街並みはゲーム内で生成しています。
 街灯、ロッジ、ひさし、窓の光、ゴール周辺の装飾・観客、コース案内、板の仕上げはプログラムで生成しています。
 
 音
-楽曲  支給された雪切のオリジナル音源を使用。各山5トラック。元の音色の出典は FluidR3 GM, Frank Wen (MIT)。
+楽曲  支給された雪切のオリジナル音源を使用。蔵王、マッターホルン、ニセコの各5トラックを、極光岳、白波岳、紅蓮岳でも使用します。元の音色の出典は FluidR3 GM, Frank Wen (MIT)。
 サウンドフォント自体は収録していません。関連表記は FluidR3-MIT.txt にあります。
 雪を踏む音と観客の歓声  OpenAI Sound で本作向けに生成・編集した効果音。
 風、エッジ、着地などの効果音は Web Audio API でも合成しています。
