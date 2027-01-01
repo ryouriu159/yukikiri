@@ -6,13 +6,13 @@
 <meta name="description" content="雪切 YUKIKIRI は蔵王・マッターホルン・ニセコ・極光岳を滑る一人称スキーゲーム。最大72度の絶壁を含む20コースと4つのジャンプ台に挑み、ミッションの報酬で自分の板を選ぼう。Quest 3 の WebXR、PC、タッチ操作に対応。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1524"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1524'/%3E%3Cpath d='M4 25 14 8l5 8 3-4 6 13z' fill='%23f3f6fb'/%3E%3Cpath d='M11 25c1-6 6-5 6-10' stroke='%23ff6438' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:"Yuji Syuku";src:url(fonts/yuji.woff2?v=d2877dde69) format("woff2");font-display:block}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:500;src:url(fonts/zen5.woff2?v=d2877dde69) format("woff2");font-display:block}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;src:url(fonts/zen7.woff2?v=d2877dde69) format("woff2");font-display:block}
-@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow.woff2?v=d2877dde69) format("woff2");font-display:block}
+@font-face{font-family:"Yuji Syuku";src:url(fonts/yuji.woff2?v=5d8c15fdc7) format("woff2");font-display:block}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:500;src:url(fonts/zen5.woff2?v=5d8c15fdc7) format("woff2");font-display:block}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;src:url(fonts/zen7.woff2?v=5d8c15fdc7) format("woff2");font-display:block}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow.woff2?v=5d8c15fdc7) format("woff2");font-display:block}
 :root{--ink:#0d1524;--red:#ff6438;--wh:#f3f6fb;--mu:#b4c2d6;--jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--nu:"Barlow Condensed",var(--jp);--ti:"Yuji Syuku","Hiragino Mincho ProN",serif}
 </style>
-<link rel="stylesheet" href="lodge.css?v=d2877dde69">
+<link rel="stylesheet" href="lodge.css?v=5d8c15fdc7">
 </head>
 <body data-state="load">
 <canvas id="c" aria-label="雪切のゲレンデ"></canvas>
@@ -31,13 +31,19 @@
     </nav>
   </header>
   <div class="hero">
-    <div class="titleArt"><h1>雪切</h1><span class="seal">雪<br>山</span></div>
+    <div class="titleArt"><h1>雪切</h1><span class="seal">雪<br>山</span>
+      <div id="sports" role="group" aria-label="種目">
+        <button data-sport="ski"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M12 3Q15 0 16 4L8 26Q6 29 4 26Z M21 3Q24 0 25 4L17 26Q15 29 13 26Z"/></svg>スキー</button>
+        <button data-sport="board"><svg viewBox="0 0 30 30" aria-hidden="true"><g transform="rotate(23 15 15)"><rect x="10" y="1" width="10" height="28" rx="5"/><path d="m10 9 10 3m-10 9 10-3" stroke="#0a1d33" stroke-width="2"/></g></svg>スノーボード</button>
+      </div>
+    </div>
     <div id="mts" aria-label="山を選ぶ"></div>
     <p id="mdesc"></p>
   </div>
   <div class="deck">
     <div id="modeBar">
       <div id="modes" role="group" aria-label="遊び方"></div>
+      <button id="practiceAir" hidden aria-label="ジャンプ練習"><span>ジャンプ</span>練習</button>
       <button id="board" class="boarding" aria-label="ロープウェイに乗る" title="ロープウェイに乗る" hidden><i class="ic" data-i="cable"></i><span>ロープウェイ</span></button>
     </div>
     <div class="strip">
@@ -55,8 +61,10 @@
   <div id="gauge"><div id="speed"><b id="spd">0</b><small>km/h</small></div>
     <div class="meter"><i id="flow"></i></div><small id="flowLabel">流れ</small></div>
   <div id="pointers"><span id="compass">↑</span><span id="distance"></span></div>
+  <div id="edgeInfo" hidden><span></span><b></b></div>
+  <button id="boardView" hidden aria-label="視点を切り替える">視点</button>
   <p id="hint"></p><button id="pbtn" aria-label="一時停止"><i class="ic" data-i="pause"></i></button>
-  <div id="touch"><div id="tricks"><button id="cross">クロス</button><button id="grab">ツイスト</button></div><button id="jump">ジャンプ</button></div>
+  <div id="touch"><div id="spins" hidden><button id="spinL">左回転</button><button id="spinR">右回転</button></div><div id="tricks"><button id="cross">クロス</button><button id="grab">ツイスト</button></div><button id="jump">ジャンプ</button></div>
 </section>
 <section id="lift" class="scr" aria-label="ロープウェイ">
   <div id="cabinMeter"><div><i class="ic" data-i="cable"></i><b id="cabinStop"></b></div>
@@ -113,7 +121,7 @@
   }else{
     const entry=document.createElement('script')
     entry.type='module'
-    entry.src='app.js?v=d2877dde69'
+    entry.src='app.js?v=5d8c15fdc7'
     entry.onerror=()=>startupFailure('app.js の読み込みに失敗しました。通信とファイルの配置をご確認ください。')
     document.body.append(entry)
   }

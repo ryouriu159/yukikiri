@@ -1697,6 +1697,142 @@ summary {
   .seg.tabs {gap:3px}
   .seg.tabs button {font-size:13px}
 }
+
+#practiceAir{
+ padding:0 18px;white-space:nowrap;background:#12515d;color:#b9fff0;
+ border-radius:14px 14px 0 0;flex-shrink:0;font-weight:700;gap:0;
+}
+#practiceAir:hover{background:#186875}
+.practiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:17px 0 12px}
+.practiceGrid button{
+ display:grid;grid-template-columns:auto 1fr;gap:6px 12px;padding:16px 18px;align-items:center;justify-items:start;
+ text-align:left;border:1px solid #42648180;border-radius:14px;background:#172e48
+}
+.practiceGrid button:hover{background:#29455b}
+.practiceGrid button b{font-size:19px}
+.practiceGrid button em{font:600 22px var(--nu);font-style:normal;color:var(--ice)}
+.practiceGrid button span{grid-column:1/-1;font-size:14px;color:#cdddde}
+.practiceGrid button.done{background:#113945;border-color:#7ce5d697}
+.practiceGrid button.done b{color:var(--ice)}
+@media(max-width:1060px){
+ #practiceAir{padding:0 12px}
+ #practiceAir span{display:none}
+ #modeBar:has(#practiceAir:not([hidden])) #modes button.mode{padding-inline:11px}
+}
+@media(max-width:760px){
+ #modeBar:has(#practiceAir:not([hidden])) #modes button.mode{font-size:clamp(10px,3.08vw,14px);padding-inline:1px}
+ #practiceAir{font-size:13px;padding:0 9px}
+}
+@media(max-width:590px){
+ .practiceGrid{grid-template-columns:1fr;gap:8px}
+ .practiceGrid button{padding:10px 15px;gap:3px 10px}
+ .practiceGrid button b{font-size:17px}
+ .practiceGrid button span{font-size:13px}
+}
+#sports {
+ display:flex;gap:3px;align-items:center;padding:4px;border-radius:14px;
+ margin:0 0 1.1vh 1.2vw;background:#081b31de;box-shadow:0 4px 16px #05132533;border:1px solid #caeeff40;
+}
+#sports button {
+ gap:7px;padding:0 17px;min-height:44px;white-space:nowrap;border-radius:10px;
+ color:#e2effa;background:transparent;font-size:clamp(15px,1.25vw,19px);
+}
+#sports svg{width:24px;height:24px;fill:currentColor}
+#sports button:hover{background:#385268}
+#sports button[aria-pressed="true"]{color:#0b2332;background:#a4f6e3}
+[data-sport="board"] .mode[data-mode="jump"] {color:#99f7e5;background:#174253}
+[data-sport="board"] .mode[data-mode="jump"]:hover{background:#15566a}
+[data-sport="board"] .mode[data-mode="jump"] .ic{display:none}
+.stanceCards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+.stanceCard{
+ border-radius:16px;padding:20px 8px;display:grid;justify-items:center;gap:10px;
+ color:#f4f9ff;border:1px solid #8cb4d53d;background:#172c46
+}
+.stanceCard[aria-pressed="true"]{border-color:var(--ice);background:#1b4355}
+.stanceCard em,.moveTile small,#edgeInfo span{
+ color:var(--ice);font:600 17px/1.12 var(--nu);letter-spacing:.1em
+}
+.stanceCard strong{font-size:23px}
+.stanceCard small{font-size:13px;color:#b0cadd}
+.deckSide{
+ width:min(92%,224px);height:44px;border-radius:24px;
+ background:linear-gradient(113deg,#60cdc6 4%,#c5f6eb 5% 14%,#4b95b9 15% 67%,#204d6f 68% 74%,#a6dfeb 75%);
+ display:flex;justify-content:space-evenly;align-items:center;box-shadow:inset 0 0 0 2px #c3f4ff
+}
+.deckSide b{padding:5px 6px;border-radius:5px;color:white;background:#0b2136;transform:rotate(12deg);font-size:14px}
+.deckSide b+b{transform:rotate(-12deg)}
+.moveGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
+.moveTile{
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 6px;padding:13px 16px;border:1px solid #8aaac235;
+ background:#122640;border-radius:12px;font-size:17px
+}
+.moveTile small,.moveTile span{grid-column:1/-1}
+.moveTile small{letter-spacing:.095em;font-size:15px;color:#aad4e6}
+.moveTile i{font:600 17px var(--nu);color:#ffce89;white-space:nowrap}
+.moveTile span{color:#c0d2e6;font-size:14px}
+.moveTile.collected{background:#11363f;border-color:#66e8d47d}
+.moveTile.collected i{font:700 13px var(--jp);color:var(--ice)}
+.pair.snowboard canvas{position:static;max-height:22vh;height:170px;width:auto;filter:drop-shadow(5px 6px 2px #06112060)}
+#boardView,#edgeInfo{
+ position:absolute;right:32px;z-index:1;padding:9px 15px;border:1px solid #a3ddf025;border-radius:11px;background:#0a1d33da;
+}
+#boardView{top:82px;pointer-events:auto;min-height:45px;cursor:pointer;font-size:14px}
+#edgeInfo{bottom:29px;display:grid;justify-items:end;gap:3px;font-size:15px}
+#edgeInfo span{font-size:16px}
+#touch #spins{display:grid;gap:8px}
+#touch #spins button{border-radius:15px;font-size:15px;height:51px;width:65px;color:#8ef7e5}
+[data-sport="board"] #hint{bottom:6%;top:auto;height:max-content}
+@media(max-width:815px) {
+  #sports{margin-left:0}
+  #sports button{padding:0 12px;min-height:39px;gap:4px;font-size:15px}
+  #sports svg{width:20px}
+  .hero .titleArt{gap:10px}
+}
+@media(max-width:640px) {
+  #sports{position:relative;margin:0;padding:3px;gap:2px}
+  #sports button{font-size:14px;padding:0 8px;min-height:39px}
+  #sports svg{display:none}
+  .titleArt h1{font-size:clamp(60px,16vw,80px)}
+  .titleArt .seal{display:none}
+  .titleArt{justify-content:space-between;align-items:center}
+  .moveGrid{grid-template-columns:1fr}
+  .moveTile{padding:11px 13px}
+  .pair.snowboard canvas{height:111px}
+  #boardView{right:14px;top:66px;min-height:39px;font-size:13px;padding:7px 10px}
+  #edgeInfo{bottom:18px;right:14px;font-size:12px}
+  .stanceCard small{font-size:11px}
+}
+@media(max-width:370px) {
+  .titleArt h1{font-size:48px}
+  #sports button{padding:0 7px;font-size:13px}
+}
+@media(max-height:620px){
+  #sports{margin-bottom:0;padding:2px;border-radius:10px}
+  #sports button{min-height:34px;font-size:14px}
+  .titleArt{align-items:center}
+  [data-sport="board"] #hint{bottom:2%;font-size:13px;padding:6px 12px}
+  #edgeInfo{bottom:14px}
+}
+.phone[data-sport="board"] #edgeInfo{bottom:auto;top:138px;left:14px;right:auto;justify-items:start;padding:6px 10px}
+.phone[data-sport="board"] #hint{bottom:22%;max-width:85vw}
+.phone[data-sport="board"] #touch{gap:7px;right:14px}
+.phone[data-sport="board"] #touch #tricks,.phone[data-sport="board"] #touch #spins{gap:6px}
+.phone[data-sport="board"] #touch #tricks button,.phone[data-sport="board"] #touch #spins button{width:68px;height:47px;font-size:13px}
+.phone[data-sport="board"] #jump{width:80px;height:80px;font-size:13px}
+@media(max-width:470px){
+ .phone[data-sport="board"] #touch{gap:5px;right:10px}
+ .phone[data-sport="board"] #touch #spins button{width:52px}
+ .phone[data-sport="board"] #touch #tricks button{width:60px;font-size:12px}
+ .phone[data-sport="board"] #jump{width:66px;height:66px;font-size:12px}
+ .phone[data-sport="board"] #gauge{left:10px;transform:scale(.71)}
+ .phone[data-sport="board"] #hint{bottom:129px;font-size:13px;padding:9px 12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .phone[data-sport="board"] #edgeInfo{display:none}
+ .phone[data-sport="board"] #hint{top:82px;bottom:auto;font-size:12px;padding:8px 12px;max-width:41vw}
+ .phone[data-sport="board"] #touch{bottom:14px;right:12px}
+ .phone[data-sport="board"] #boardView{right:24px;top:75px;padding:7px 9px;min-height:38px}
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
