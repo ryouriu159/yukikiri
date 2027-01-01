@@ -1656,7 +1656,10 @@ summary {
   font-variant-numeric:tabular-nums;
 }
 #dialog:has(.choices.north) > section {width:min(900px,94vw)}
-.seg.tabs {display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.seg.tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:701px) {
+  .seg.tabs:has(>button:nth-child(5)) {grid-template-columns:repeat(7,minmax(0,1fr))}
+}
 @media(max-width:365px) {
   #title #course span {display:grid;gap:3px}
   #title #course span small {font-size:12px}
@@ -1673,7 +1676,6 @@ summary {
   .north .item strong:empty {display:none}
 }
 @media(max-width:700px){
-  .seg.tabs {grid-template-columns:repeat(4,minmax(0,1fr))}
   .north .item {padding:12px;grid-template-columns:1fr auto;column-gap:8px}
   .north .item svg {display:none}
   .north .item b {font-size:18px;gap:8px}

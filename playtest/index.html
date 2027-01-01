@@ -6,13 +6,13 @@
 <meta name="description" content="雪切 YUKIKIRI は蔵王・マッターホルン・ニセコ・極光岳を滑る一人称スキーゲーム。最大72度の絶壁を含む20コースと4つのジャンプ台に挑み、ミッションの報酬で自分の板を選ぼう。Quest 3 の WebXR、PC、タッチ操作に対応。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1524"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1524'/%3E%3Cpath d='M4 25 14 8l5 8 3-4 6 13z' fill='%23f3f6fb'/%3E%3Cpath d='M11 25c1-6 6-5 6-10' stroke='%23ff6438' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:"Yuji Syuku";src:url(fonts/yuji.woff2?v=9f2650712a) format("woff2");font-display:block}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:500;src:url(fonts/zen5.woff2?v=9f2650712a) format("woff2");font-display:block}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;src:url(fonts/zen7.woff2?v=9f2650712a) format("woff2");font-display:block}
-@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow.woff2?v=9f2650712a) format("woff2");font-display:block}
+@font-face{font-family:"Yuji Syuku";src:url(fonts/yuji.woff2?v=444c523f02) format("woff2");font-display:block}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:500;src:url(fonts/zen5.woff2?v=444c523f02) format("woff2");font-display:block}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;src:url(fonts/zen7.woff2?v=444c523f02) format("woff2");font-display:block}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow.woff2?v=444c523f02) format("woff2");font-display:block}
 :root{--ink:#0d1524;--red:#ff6438;--wh:#f3f6fb;--mu:#b4c2d6;--jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--nu:"Barlow Condensed",var(--jp);--ti:"Yuji Syuku","Hiragino Mincho ProN",serif}
 </style>
-<link rel="stylesheet" href="lodge.css?v=9f2650712a">
+<link rel="stylesheet" href="lodge.css?v=444c523f02">
 </head>
 <body data-state="load">
 <canvas id="c" aria-label="雪切のゲレンデ"></canvas>
@@ -113,7 +113,7 @@
   }else{
     const entry=document.createElement('script')
     entry.type='module'
-    entry.src='app.js?v=9f2650712a'
+    entry.src='app.js?v=444c523f02'
     entry.onerror=()=>startupFailure('app.js の読み込みに失敗しました。通信とファイルの配置をご確認ください。')
     document.body.append(entry)
   }
