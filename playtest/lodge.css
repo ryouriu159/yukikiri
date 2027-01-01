@@ -1946,3 +1946,311 @@ body.reviewing #res { display:none }
     transition: none !important;
   }
 }
+
+
+/* Lesson library and tabletop model. All diagrams are live in the game canvas. */
+#practiceAir{margin-left:auto}
+#modeBar:has(#practiceAir:not([hidden])) #modes{min-width:0}
+#body .moveTile{text-align:left;justify-items:stretch;white-space:normal}
+#body .moveTile small::after{content:"3D 見本  ›";float:right;color:var(--ice);font:700 12px/1.5 var(--jp);letter-spacing:.03em}
+#body .moveTile:hover{border-color:var(--ice);background:#1f4357}
+#dialog:has(.schoolTabs)>section{width:min(854px,96vw);padding:clamp(20px,2.7vw,36px)}
+.schoolTabs,.exampleDevices{display:flex;border-radius:12px;padding:4px;background:#061627;gap:4px}
+.schoolTabs button,.exampleDevices button{
+  position:relative;overflow:hidden;flex:1;min-width:0;padding:8px 4px;font:700 16px/1.25 var(--jp);
+  min-height:49px;color:#bfcee0;background:#14283c;border-radius:9px;white-space:nowrap
+}
+.schoolTabs button[aria-pressed="true"],.exampleDevices button[aria-pressed="true"]{color:#122335;background:#cef6ff}
+.schoolTabs i{position:absolute;left:0;bottom:0;height:4px;background:#38d7bc}
+#body .practiceGrid button{grid-template-columns:32px minmax(0,1fr) auto;gap:6px 9px;justify-items:start;position:relative}
+#body .practiceGrid button i{color:var(--ice);font:700 22px/1 var(--nu)}
+#body .practiceGrid .done i{font:700 13px/1.4 var(--jp)}
+#body .practiceGrid button span{font-weight:500;line-height:1.5}
+.schoolGo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:19px}
+.schoolGo small{display:block;color:#b9cfe0;margin-top:5px;font-size:13px}
+.schoolGo b{font-size:15px;display:block;color:var(--ice)}
+#body .schoolGo button{font-size:15px;min-height:48px;white-space:nowrap}
+body.teaching .scr{visibility:hidden}
+#dialog.teaching{background:none;backdrop-filter:none;isolation:isolate;padding:2.5dvh 8px}
+#dialog.teaching>section{
+  padding:0;gap:0;overflow-x:hidden;overflow-y:auto;background:transparent;
+  width:min(968px,96vw);max-height:95dvh;box-shadow:0 0 0 200vmax #020d1de6;
+  grid-template-rows:auto auto;isolation:isolate
+}
+.teaching .dialogHeader{background:#0b1e31;padding:16px 25px}
+.teaching .dialogHeader .micro{font-size:14px;letter-spacing:.13em;overflow-wrap:anywhere}
+.teaching .dialogHeader h2{font-size:clamp(23px,2.3vw,33px)}
+.teaching #body{display:grid;grid-template-columns:.94fr 1.06fr;grid-template-rows:auto auto}
+.lessonModel{display:grid;grid-template-rows:minmax(288px,1fr) auto;min-width:0}
+#exampleView{position:relative;cursor:grab;touch-action:none;isolation:isolate}
+#exampleView:active{cursor:grabbing}
+#exampleView::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 48%,#06172d44 73%,#06172d8a)}
+#exampleView>*{position:absolute;font-size:15px;top:15px;line-height:1.3;pointer-events:none}
+.exTag{left:18px;font-weight:700;color:var(--ice);letter-spacing:.07em}
+#exampleLive{right:18px}
+#exGear{top:auto;left:18px;bottom:10px;color:#ffcd8c;font-size:13px}
+.exampleKeys{background:#0a2034;padding:5px 19px 15px}
+.exampleKeys>div{margin-top:6px;display:flex;gap:6px}
+.exampleKeys button{flex:1;font-size:14px;min-height:42px;white-space:nowrap;min-width:0;padding:0 4px;color:#def5ff;background:#264258}
+.exampleKeys button[data-example="play"]{color:#08202c;background:var(--ice)}
+.lessonSide{display:grid;grid-template-rows:auto 1fr auto;gap:11px;align-content:center;background:#0e1c30;padding:19px 22px 12px}
+.exampleSteps{display:grid;gap:6px}
+.exampleDevices button{min-height:36px;font-size:14px}
+button.exampleStep{
+  display:grid;grid-template-columns:49px minmax(0,1fr);justify-items:start;text-align:left;border-radius:10px;
+  background:#152b42;border:1px solid #3e58714f;gap:8px;padding:9px 12px;min-height:60px;
+  position:relative;align-content:center;white-space:normal;line-height:1.42
+}
+.exampleStep em{font:700 15px/1.55 var(--jp);text-align:center;color:var(--ice);align-self:center}
+.exampleStep b{font-size:16px;display:block;font-weight:700}.exampleStep small{display:block;font-weight:500;color:#bdccde;font-size:13px}
+.exampleStep[data-focus] em{color:#ffcb87}
+.exampleStep[aria-current="step"],.exampleStep:hover{border-color:#75eddb;background:#153f50}
+.exampleStep[aria-current="step"]::before{content:"";position:absolute;left:0;top:19%;height:62%;width:4px;border-radius:3px;background:#7bf1dc}
+#body .exampleTip{color:#ffd59e;font-size:14px;margin:0;line-height:1.5}
+.exampleActions{display:flex;justify-content:flex-end;align-items:center;gap:10px;background:#0a1829;border-top:1px solid var(--line);grid-column:1/-1;padding:15px 23px}
+#body .exampleActions button{margin:0;flex:0 1 auto;min-height:55px;width:auto;white-space:nowrap;font-size:18px}
+#body .exampleActions .main{flex-grow:1;max-width:48%}
+#body .exampleActions #tryVR:not([hidden]) + #tryMove{color:#c3f7ff;background:#28475d;box-shadow:none}
+#body .exampleActions #exBack{margin-right:auto}
+#body .exampleActions #lessonSpeed{font-weight:700;font-size:clamp(12px,1.4vw,16px);padding-inline:14px}
+#lessonSpeed[aria-pressed="true"]{color:#102536;background:#a7f9e8}
+.exampleKeys button[data-example="pace"]{flex-grow:1.24}
+@media(max-width:680px){
+  #body .exampleActions:has(#tryVR:not([hidden])){display:grid;grid-template-columns:1fr 1fr}
+  #body .exampleActions:has(#tryVR:not([hidden])) button{width:100%;max-width:none}
+  #body .exampleActions #lessonSpeed{padding-inline:6px}
+}
+@media(max-width:370px){
+  #body .exampleActions button:is(#tryMove,#exBack){padding-inline:5px;font-size:12px}
+}
+#hint[data-lesson]{
+  background:linear-gradient(90deg,#86efde var(--tick),#486179 var(--tick)) center bottom / 100% 4px no-repeat,#0c2038ef;
+  box-shadow:0 4px 22px #0511233d;color:#fff;line-height:1.5;padding:11px 18px 14px;
+  border:1px solid #d3e9ff4a;font-weight:700;max-width:min(600px,80vw)
+}
+#hint[data-lesson="1"],#hint[data-lesson="3"]{color:#ffd29c}
+#res:has(#endShop[data-teach]) #next{color:#ffd292}
+@media(max-width:920px){
+  #dialog.teaching>section{width:97vw}
+  .teaching #body{grid-template-columns:43% minmax(0,1fr)}
+  .lessonSide{padding:13px}
+  .exampleKeys{padding-inline:11px}
+  .exampleKeys button{font-size:13px}
+  #body .practiceGrid button{grid-template-columns:24px minmax(0,1fr) auto}
+}
+@media(max-width:790px){
+
+  .schoolTabs button{font-size:14px}
+  #body .practiceGrid button b{font-size:17px}
+  .schoolGo{align-items:flex-start;flex-direction:column}
+  #body .schoolGo button{width:100%}
+}
+@media(max-width:679px) and (min-height:490px),(max-width:555px){
+  #dialog:has(.schoolTabs){padding:2dvh 5px}
+  #dialog:has(.schoolTabs)>section{max-height:96dvh;padding:15px;gap:10px}
+  #dialog:has(.schoolTabs) .dialogHeader{padding-bottom:11px}
+  .schoolTabs{gap:2px;padding:3px}
+  .schoolTabs button{white-space:normal;line-height:1.3;font-size:13px;padding:5px 2px;min-height:45px}
+  #body .practiceGrid{margin:10px 0 0;grid-template-columns:1fr}
+  #body .practiceGrid button{gap:3px 8px;padding:9px 13px}
+  .schoolGo{gap:10px;margin:12px 0}
+  #dialog.teaching{padding:1.5dvh 5px}
+  #dialog.teaching>section{max-height:97dvh;width:min(97vw,520px)}
+  .teaching .dialogHeader{padding:10px 14px}
+  .teaching .dialogHeader .micro{font-size:11px;letter-spacing:.04em}
+  .teaching .dialogHeader h2{margin-top:1px;font-size:22px}
+  .teaching #body{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .lessonModel{grid-template-rows:clamp(184px,28dvh,288px) auto}
+  #exampleView>*{font-size:12px;top:10px}
+  .exTag{left:12px}#exampleLive{right:12px}#exGear{font-size:12px;left:12px;bottom:8px;top:auto}
+  .exampleKeys{padding:0 11px 9px}
+  .exampleKeys>div{margin-top:2px}
+  .exampleKeys .scrub input{height:31px}
+  .exampleKeys button{min-height:37px}
+  .lessonSide{gap:7px;padding:8px 11px}
+  .exampleSteps{gap:4px}
+  .exampleDevices button{font-size:13px;min-height:34px;padding:4px}
+  button.exampleStep{min-height:49px;grid-template-columns:43px 1fr;padding:5px 8px;gap:6px;line-height:1.3}
+  .exampleStep em,.exampleStep b{font-size:14px}
+  .exampleStep small{font-size:12px;margin-top:2px}
+  #body .exampleTip{font-size:13px}
+  .exampleActions{gap:6px;position:sticky;bottom:0;z-index:2;padding:9px 11px}
+  #body .exampleActions button{font-size:14px;min-height:45px;padding:6px 10px}
+  #body .exampleActions:has(#tryVR:not([hidden])) button{font-size:13px;padding-inline:6px}
+}
+@media(max-height:570px) and (min-width:556px){
+  #dialog.teaching{padding:1dvh 5px}
+  #dialog.teaching>section{max-height:98dvh;width:min(97vw,850px)}
+  .teaching .dialogHeader{padding:7px 12px;min-height:49px}
+  .teaching .dialogHeader>div{display:flex;align-items:center;gap:12px}
+  .teaching .dialogHeader .micro{font-size:11px;letter-spacing:.04em}
+  .teaching .dialogHeader h2{margin:0;font-size:18px}
+  .teaching .dialogHeader #close{width:32px;height:32px;min-height:32px}
+  .teaching #body{grid-template-columns:40% minmax(0,1fr)}
+  #exampleView>*{font-size:12px}
+  .lessonModel{grid-template-rows:minmax(182px,1fr) auto}
+  .exampleKeys{padding:0 7px 7px}
+  .exampleKeys button{font-size:11px;min-height:34px}
+  .exampleKeys>div{margin-top:1px}
+  .lessonSide{padding:5px 8px;gap:4px}
+  .exampleSteps{gap:3px}
+  .exampleDevices button{min-height:28px;padding:3px;font-size:12px}
+  button.exampleStep{min-height:39px;padding:3px 7px;grid-template-columns:34px 1fr;gap:4px;line-height:1.28}
+  .exampleStep em,.exampleStep b{font-size:13px}
+  .exampleStep small{font-size:11px}
+  #body .exampleTip{font-size:12px}
+  .exampleActions{padding:6px 12px;position:sticky;bottom:0;z-index:2}
+  #body .exampleActions button{min-height:39px;font-size:14px;padding:4px 15px}
+}
+@media(max-width:580px){
+  #hint[data-lesson]{top:auto;bottom:129px;max-width:83vw;padding:8px 12px 11px;font-size:14px}
+  body:not(.phone) #hint[data-lesson]{bottom:8dvh}
+
+}
+@media(max-height:520px) and (min-width:530px){
+  .phone #hint[data-lesson]{bottom:12%;top:auto;max-width:42vw;padding:8px 10px;font-size:12px}
+}
+
+/* Build a scored line with the rider's current stance. */
+#body #buildTrick{color:var(--ice);border:1px solid #72e0cc78;background:#10364a}
+.schoolGo:has(#buildTrick)>div{flex:1}
+.mixPanel{margin-top:12px}
+.mixRecipe{background:#153b4a;border-radius:12px;padding:13px 17px;border-left:4px solid #8af3e3}
+.mixRecipe b{font-size:clamp(17px,2vw,23px);display:block;color:#d9fbff}
+.mixRecipe small{font-size:14px;color:#c4d9df;display:block;margin-top:5px}
+.mixControls{display:grid;grid-template-columns:1.15fr 1fr;gap:13px 17px;margin:18px 0}
+.mixField{min-width:0}
+.mixField b{display:block;font-size:14px;color:var(--ice);margin-bottom:6px}
+.mixField>div{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mixField:is(.degrees,.first,.second){grid-column:1/-1}
+.mixField:is(.degrees,.first,.second)>div{grid-template-columns:repeat(7,minmax(0,1fr))}
+#body .mixField button{font-size:14px;min-height:47px;padding:7px 1px;font-weight:700;line-height:1.25;color:white;background:#253d54;border:1px solid #54728a66;border-radius:8px}
+#body .mixField button:not(:disabled):hover{background-color:#385978}
+#body .mixField button[aria-pressed="true"]{background:#a3f4e5;color:#07192b}
+#body .mixField button[aria-pressed="true"]:hover{background:#d7fff8}
+#body .mixField button:disabled{opacity:.34}
+.mixActions{display:grid;grid-template-columns:1fr 1.5fr;gap:11px;border-top:1px solid #4c6078;padding-top:15px}
+#body .mixActions button{margin:0;white-space:nowrap}
+@media(max-width:730px){
+ .mixField:is(.degrees,.first,.second)>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mixControls{gap:10px;margin:11px 0;grid-template-columns:1.3fr 1fr}
+ #body .mixField button{min-height:40px;font-size:13px;padding:5px 0}
+ .mixRecipe{padding:10px 13px}
+ .mixRecipe small{font-size:12px}
+ .mixField b{font-size:13px;margin-bottom:4px}
+ .mixActions{position:sticky;bottom:0;padding:9px 0;background:#0d1e30;z-index:3}
+ #body .mixActions button{padding:5px;min-height:46px;font-size:15px}
+}
+@media(max-width:650px){
+ .schoolGo:has(#buildTrick){display:grid;grid-template-columns:auto 1fr}
+ .schoolGo:has(#buildTrick)>div{grid-column:1/-1}
+ #body .schoolGo:has(#buildTrick) button{font-size:14px;padding:6px 11px}
+}
+
+@media(max-width:1240px){
+  #modeBar #modes button.mode{min-width:0;padding-inline:12px}
+}
+@media(max-width:1000px){
+  #modeBar #modes button.mode{padding-inline:9px}
+}
+@media(max-width:760px){
+  #modeBar #modes button.mode{padding-inline:1px;min-width:0}
+}
+@media(max-width:410px){
+  #board{min-width:34px}
+  #practiceAir{padding-inline:6px}
+  #modeBar:has(#board:not([hidden])) #modes button.mode{font-size:clamp(10px,2.95vw,12px);padding:0}
+}
+/* Keep both playback and start available while a small display scrolls the steps. */
+#dialog.teaching>section{grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.teaching #body{min-height:0;grid-template-rows:minmax(0,1fr) auto}
+.teaching .dialogHeader h2,.mixRecipe b,.mixRecipe small{text-wrap:balance}
+.lessonModel{min-height:0;grid-template-rows:minmax(0,1fr) auto}
+.lessonSide{min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;grid-template-rows:auto auto auto;scrollbar-color:#7de0d6 #152739;scrollbar-width:thin}
+.teaching .exampleActions{position:relative;bottom:auto}
+@media(max-width:679px) and (min-height:490px),(max-width:555px){
+  .teaching #body{grid-template-rows:auto minmax(0,1fr) auto}
+  .lessonModel{grid-template-rows:clamp(120px,23dvh,274px) auto}
+  #dialog.teaching:has(#body[data-current^="air-"]) .dialogHeader h2{font-size:clamp(15px,4.4vw,21px)}
+  .exampleSteps button.exampleStep{min-height:46px;padding-block:4px}
+}
+@media(max-height:680px) and (max-width:555px){
+  .teaching .dialogHeader{padding:7px 11px}
+  .teaching .dialogHeader .micro{font-size:10px}
+  .teaching .dialogHeader h2{font-size:19px}
+  .teaching #close{width:38px;height:38px;min-height:38px}
+  #exampleView>*{font-size:11px}
+  .exampleKeys{padding-bottom:5px}
+  .exampleKeys button{min-height:33px;font-size:12px}
+  .exampleKeys .scrub input{height:23px}
+  .lessonSide{gap:5px;padding:6px 10px}
+  .exampleDevices button{min-height:31px}
+  .exampleActions{padding:6px 10px}
+}
+@media(max-height:570px) and (min-width:556px){
+  .teaching .dialogHeader h2{font-size:16px}
+  .teaching .dialogHeader .micro{font-size:10px}
+  .exampleStep small{margin:0}
+  #body .exampleKeys button{font-size:clamp(10px,1.5vw,13px);padding-inline:0}
+  #body .exampleKeys button[data-example='pace']{flex-grow:1.42}
+}
+#dialog:has(.mixPanel)>section{grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#dialog:has(.mixPanel) #body{min-height:0;display:grid}
+.mixPanel{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;margin:0}
+.mixControls{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.mixActions{position:relative;bottom:auto}
+@media(max-width:736px),(max-height:680px){
+  #dialog:has(.mixPanel){padding:1.5dvh 6px}
+  #dialog:has(.mixPanel)>section{max-height:97dvh;gap:9px;padding:13px;width:min(97vw,820px)}
+  #dialog:has(.mixPanel) .dialogHeader{padding:0 0 9px}
+  #dialog:has(.mixPanel) .dialogHeader h2{font-size:22px;margin:0}
+  #dialog:has(.mixPanel) .dialogHeader .micro{font-size:11px}
+  #dialog:has(.mixPanel) .mixRecipe b{font-size:clamp(14px,4.35vw,18px)}
+  #dialog:has(.mixPanel) #close{width:39px;height:39px;min-height:39px}
+  .mixActions{padding:9px 0 0}
+}
+@media(max-height:615px){
+  .mixControls{margin:7px 0;gap:6px 10px}
+  .mixField b{font-size:12px;margin-bottom:2px}
+  .mixRecipe{padding:6px 9px}
+  .mixRecipe small{font-size:11px;line-height:1.4;margin-top:2px}
+  #body .mixField button{min-height:35px;padding:3px 0;font-size:12px}
+  #body .mixActions button{min-height:38px;font-size:14px;padding-block:4px}
+}
+@media(max-height:498px) and (min-width:556px){
+  #dialog:has(.mixPanel)>section{padding:6px 10px;gap:5px}
+  #dialog:has(.mixPanel) .dialogHeader{padding:0}
+  #dialog:has(.mixPanel) .dialogHeader>div{display:flex;align-items:center;gap:15px}
+  #dialog:has(.mixPanel) .dialogHeader h2{font-size:18px}
+  #dialog:has(.mixPanel) #close{width:31px;height:31px;min-height:31px}
+  .mixField{display:grid;grid-template-columns:55px 1fr;align-items:center}
+  .mixField:is(.degrees,.first,.second)>div{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .mixRecipe{display:flex;gap:12px;align-items:center}
+  .mixRecipe small{margin:0;font-size:11px;flex:1}
+  #dialog:has(.mixPanel) .mixRecipe b{font-size:14px}
+  #body .mixField button{font-size:clamp(11px,1.65vw,14px);min-height:clamp(34px,10dvh,44px)}
+  .mixActions{padding-top:4px}
+}
+
+@media(max-width:375px) and (max-height:615px){
+  #dialog:has(.mixPanel)>section{padding:8px 9px;gap:6px}
+  #dialog:has(.mixPanel) .dialogHeader{padding-bottom:4px}
+  #dialog:has(.mixPanel) .dialogHeader .micro{display:none}
+  #body .mixField button{min-height:34px}
+  .mixControls{gap:5px}
+  .mixField>div{gap:3px}
+}
+@media(max-height:498px) and (min-width:556px) and (max-width:711px){
+  .teaching .dialogHeader .micro{display:none}
+  .teaching .dialogHeader h2{font-size:18px}
+}
+.phone #hint[data-lesson]{top:auto;bottom:148px}
+.phone[data-sport="board"] #hint[data-lesson]{top:auto;bottom:136px}
+@media(max-height:540px) and (orientation:landscape){
+  .phone #hint[data-lesson],.phone[data-sport="board"] #hint[data-lesson]{top:78px;bottom:auto;max-width:45vw}
+}
+.phone #touch button[data-cue]{border-color:#a2fff0;color:#e9ffff;background:#0a655f;box-shadow:0 0 0 2px #06343b8c}
+.phone #touch button[data-cue="release"]{border-color:#ffe0bd;color:white;background:#a33f19;box-shadow:0 0 0 2px #68240994}
+.phone #touch button[data-cue="↑"]::after,.phone #touch button[data-cue="↓"]::after{content:attr(data-cue);font-weight:700}
+.phone #touch button[data-cue]:active{background:#92f3da;color:#0d2629}
+.phone #touch button[data-cue="release"]:active{background:#ff986b;color:#23140d}
