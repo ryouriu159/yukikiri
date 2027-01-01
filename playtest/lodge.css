@@ -271,6 +271,7 @@ h1 {
   border-bottom: 3px solid transparent;
   gap: 0.42em;
 }
+.mt .compact {display:none}
 .mt i {
   font: 600 0.59em var(--nu);
   font-style: normal;
@@ -1635,6 +1636,64 @@ summary {
     width: 23px;
     height: 23px;
   }
+}
+/* Eight routes on one face. The gradient is also written numerically. */
+#course[data-level="4"] #trailInfo, .north [data-level="4"] em { color:#ffb189 }
+#dialog .north [data-level="4"] em { color:#ffb189 }
+#dialog .north [data-level="3"] em { color:#ffd499 }
+.north .item {
+  padding:13px 17px;
+  display:grid;
+  grid-template-columns:86px 1fr auto;
+  column-gap:18px;
+}
+.north .item svg {width:86px;height:50px}
+.north .item small {line-height:1.5}
+.north .item b {display:flex;align-items:center;gap:14px}
+.north .item em {
+  font:600 23px/1 var(--nu);
+  color:var(--ice);
+  font-variant-numeric:tabular-nums;
+}
+#dialog:has(.choices.north) > section {width:min(900px,94vw)}
+.seg.tabs {display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:365px) {
+  #title #course span {display:grid;gap:3px}
+  #title #course span small {font-size:12px}
+  #title #course span strong {font-size:17px}
+}
+.seg.tabs button {padding:0 4px}
+@media(min-width:835px) {
+  .choices.north {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .north .item {grid-template-columns:70px minmax(0,1fr);row-gap:8px}
+  .north .item svg {width:70px;height:46px}
+  .north .item b {font-size:20px;justify-content:space-between;gap:5px}
+  .north .item small {font-size:14px}
+  .north .item strong {grid-column:2;margin:0;font-size:13px}
+  .north .item strong:empty {display:none}
+}
+@media(max-width:700px){
+  .seg.tabs {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .north .item {padding:12px;grid-template-columns:1fr auto;column-gap:8px}
+  .north .item svg {display:none}
+  .north .item b {font-size:18px;gap:8px}
+  .north .item em {font-size:21px}
+}
+@media(max-width:450px){
+  #mts {gap:7px}
+  #mts .fullName{display:none}
+  #mts .compact{display:inline}
+  #course span{gap:9px}
+  #course small{white-space:nowrap}
+  #course strong{white-space:nowrap;font-size:clamp(15px,4.5vw,17px)}
+  #mts .mt {font-size:clamp(13px,4.15vw,18px)}
+  .north .item {display:block;position:relative}
+  #course:has(small) {gap:6px;padding-inline:1px}
+  .north .item strong {display:block;font-size:12px}
+  .north .item small {font-size:13px}
+  .north .item b {justify-content:space-between;margin-bottom:3px}
+  .seg.tabs {gap:3px}
+  .seg.tabs button {font-size:13px}
 }
 @media (prefers-reduced-motion: reduce) {
   * {
